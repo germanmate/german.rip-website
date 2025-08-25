@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+        
+        .inspiration-text {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+            z-index: 10;
+            text-transform: lowercase;
+            letter-spacing: 1px;
+        }
+        
+        .profile-card {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .german-text {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+        
+        .title {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: white;
+            font-weight: 300;
+        }
+        
+        .subtext {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            color: white;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .bubble-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 12px 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+        
+        .bubble-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        
+        .bubble-link i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 30px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .notification.show {
+            opacity: 1;
+        }
+        
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        
+        .snowflake.small {
+            width: 2px;
+            height: 2px;
+        }
+        
+        .snowflake.medium {
+            width: 3px;
+            height: 3px;
+        }
+        
+        .snowflake.large {
+            width: 4px;
+            height: 4px;
+        }
+        
+        /* Subtle animation for each snowflake */
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .german-text {
+                font-size: 2.5rem;
+            }
+            
+            .title {
+                font-size: 1.2rem;
+            }
+            
+            .links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .bubble-link {
+                width: 80%;
+            }
+            
+            .inspiration-text {
+                top: 15px;
+                right: 15px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="inspiration-text">inspirert by conspiracy</div>
+    
+    <div class="notification" id="notification">Coming Soon!</div>
+    
+    <div class="profile-card">
+        <div class="german-text">German!</div>
+        <div class="title">web designer & C# developer</div>
+        <div class="subtext">i love femboys</div>
+        
+        <div class="links">
+            <a id="github-link" class="bubble-link">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://dsc.gg/aimpill" target="_blank" class="bubble-link">
+                <i class="fab fa-discord"></i> Discord
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const FPS = 100;
+        const SNOWFLAKE_COUNT = 300;
+        const MAX_SIZE = 4;
+        
+        // Create snowflakes
+        function createSnowflakes() {
+            for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
+                createSnowflake();
+            }
+        }
+        
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            
+            // Random size
+            const size = Math.random() * MAX_SIZE;
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+            
+            // Random horizontal position
+            const left = Math.random() * 100;
+            snowflake.style.left = `${left}vw`;
+            
+            // Random vertical starting position
+            const top = Math.random() * 100;
+            snowflake.style.top = `${top}vh`;
+            
+            // Random opacity
+            const opacity = 0.7 + Math.random() * 0.3;
+            snowflake.style.opacity = opacity;
+            
+            // Random fall duration (5-15 seconds)
+            const duration = 5 + Math.random() * 10;
+            snowflake.style.animation = `fall ${duration}s linear infinite`;
+            
+            // Random horizontal drift
+            const drift = (Math.random() - 0.5) * 30;
+            snowflake.style.transform = `translateX(${drift}px)`;
+            
+            document.body.appendChild(snowflake);
+            
+            // Reset snowflake when it goes out of view
+            const checkPosition = setInterval(() => {
+                const rect = snowflake.getBoundingClientRect();
+                if (rect.top > window.innerHeight) {
+                    resetSnowflake(snowflake);
+                }
+            }, 1000 / FPS);
+        }
+        
+        function resetSnowflake(snowflake) {
+            // Move to top with new random properties
+            snowflake.style.top = `-10px`;
+            snowflake.style.left = `${Math.random() * 100}vw`;
+            
+            // New drift
+            const drift = (Math.random() - 0.5) * 30;
+            snowflake.style.transform = `translateX(${drift}px)`;
+            
+            // New duration
+            const duration = 5 + Math.random() * 10;
+            snowflake.style.animationDuration = `${duration}s`;
+        }
+        
+        // Title changing functionality
+        const titles = ["German", "is", "too", "ud"];
+        let currentIndex = 0;
+        
+        function changeTitle() {
+            document.title = titles[currentIndex];
+            currentIndex = (currentIndex + 1) % titles.length;
+        }
+        
+        // Notification functionality
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+        
+        // Initialize
+        window.addEventListener('load', () => {
+            createSnowflakes();
+            // Change title immediately and then every second
+            changeTitle();
+            setInterval(changeTitle, 1000);
+            
+            // Add click event to GitHub button
+            document.getElementById('github-link').addEventListener('click', showNotification);
+        });
+    </script>
+</body>
+</html>
